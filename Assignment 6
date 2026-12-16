@@ -1,0 +1,31 @@
+
+print("WAVELENGTH TO FREQUENCY CONVERSION")
+print("-----------------------------------")
+
+# Speed of light in m/s
+c = 3 * 10**8
+
+# Input wavelength in micrometres
+wavelength = float(input("Enter wavelength in micrometres (µm): "))
+
+if wavelength > 0:
+
+    # Convert micrometres into metres
+    wavelength_m = wavelength * 10**-6
+
+    # Calculate frequency
+    frequency = c / wavelength_m
+
+    # Calculate wavenumber in cm^-1
+    wavelength_cm = wavelength * 10**-4
+    wavenumber = 1 / wavelength_cm
+
+    # Display results
+    print("\nCONVERSION RESULTS")
+    print("------------------")
+    print("Wavelength:", wavelength, "µm")
+    print("Frequency:", frequency, "Hz")
+    print("Wavenumber:", wavenumber, "cm^-1")
+
+else:
+    print("Error: Wavelength must be greater than zero.")
