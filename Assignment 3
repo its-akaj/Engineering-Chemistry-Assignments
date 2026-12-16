@@ -28,7 +28,7 @@ else:
 cloud = float(input("Enter cloud point: "))
 pour = float(input("Enter pour point: "))
 
-print("Cloud Point:", cloud)
+print("Cloud Point:", cloud) 
 print("Pour Point:", pour)
 
 # Second lubricant comparison
