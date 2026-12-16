@@ -1,0 +1,53 @@
+
+print("LUBRICANT PROPERTY CALCULATOR")
+print("--------------------------------")
+
+# Function to calculate viscosity ratio and VI
+def calculate_vi(v40, v100):
+    return (v40 / v100)
+
+# First lubricant
+print("\nFIRST LUBRICANT")
+v40 = float(input("Enter viscosity at 40 degree C: "))
+v100 = float(input("Enter viscosity at 100 degree C: "))
+
+ratio = calculate_vi(v40, v100)
+
+print("Viscosity Ratio:", ratio)
+
+# Flash and fire point
+flash = float(input("Enter flash point: "))
+fire = float(input("Enter fire point: "))
+
+if fire > flash:
+    print("Fire point is higher than flash point.")
+else:
+    print("Fire point should be higher than flash point.")
+
+# Cloud and pour point
+cloud = float(input("Enter cloud point: "))
+pour = float(input("Enter pour point: "))
+
+print("Cloud Point:", cloud)
+print("Pour Point:", pour)
+
+# Second lubricant comparison
+print("\nSECOND LUBRICANT")
+v40_2 = float(input("Enter viscosity at 40 degree C: "))
+v100_2 = float(input("Enter viscosity at 100 degree C: "))
+
+ratio2 = calculate_vi(v40_2, v100_2)
+
+print("Second Lubricant Viscosity Ratio:", ratio2)
+
+# Compare lubricants
+print("\nLUBRICANT COMPARISON")
+
+if ratio > ratio2:
+    print("First lubricant has a higher viscosity ratio.")
+elif ratio2 > ratio:
+    print("Second lubricant has a higher viscosity ratio.")
+else:
+    print("Both lubricants have equal viscosity ratios.")
+    
+print("\nNote: Actual Viscosity Index requires standard VI tables.")
