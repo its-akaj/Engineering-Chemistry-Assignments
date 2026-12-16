@@ -1,0 +1,50 @@
+
+print("BOILER WATER TREATMENT AND SOFTENING")
+print("------------------------------------")
+
+# Lime-Soda Process
+volume = float(input("Enter volume of water to be treated (in litres): "))
+calcium = float(input("Enter calcium salts quantity (mg/L): "))
+magnesium = float(input("Enter magnesium salts quantity (mg/L): "))
+
+lime = (calcium * 74 / 100) + (magnesium * 74 / 58)
+soda = (calcium * 106 / 100) + (magnesium * 106 / 58)
+
+lime_required = lime * volume / 1000000
+soda_required = soda * volume / 1000000
+
+print("\nLime Required:", lime_required, "kg")
+print("Soda Required:", soda_required, "kg")
+print("Total Chemical Requirement:", lime_required + soda_required, "kg")
+
+# Water Softening Methods
+while True:
+    print("\nWATER SOFTENING METHODS")
+    print("1. Lime-Soda Process")
+    print("2. Zeolite Process")
+    print("3. Ion Exchange Process")
+    print("4. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        print("\nLIME-SODA PROCESS")
+        print("Working: Lime and soda react with hardness-causing salts.")
+        print("Advantages: Economical and suitable for large-scale treatment.")
+
+    elif choice == "2":
+        print("\nZEOLITE PROCESS")
+        print("Working: Sodium zeolite exchanges sodium ions with calcium and magnesium ions.")
+        print("Advantages: Simple operation and effective softening.")
+
+    elif choice == "3":
+        print("\nION EXCHANGE PROCESS")
+        print("Working: Ion exchange resins remove dissolved cations and anions.")
+        print("Advantages: Produces highly demineralized water.")
+
+    elif choice == "4":
+        print("Program ended.")
+        break
+
+    else:
+        print("Invalid choice. Try again.")
