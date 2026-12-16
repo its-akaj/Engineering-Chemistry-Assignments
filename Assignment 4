@@ -1,0 +1,141 @@
+
+print("POLYMER CLASSIFICATION AND IDENTIFICATION SYSTEM")
+print("------------------------------------------------")
+
+polymers = {
+    "PVC": {
+        "type": "Thermoplastic",
+        "monomer": "Vinyl Chloride",
+        "properties": "Strong, durable, chemical resistant and electrical insulator",
+        "applications": "Pipes, cable insulation and flooring",
+        "biodegradable": "No"
+    },
+
+    "PMMA": {
+        "type": "Thermoplastic",
+        "monomer": "Methyl Methacrylate",
+        "properties": "Transparent, lightweight and weather resistant",
+        "applications": "Aircraft windows, lenses and signboards",
+        "biodegradable": "No"
+    },
+
+    "Teflon": {
+        "type": "Thermoplastic",
+        "monomer": "Tetrafluoroethylene",
+        "properties": "Heat resistant, chemically inert and non-stick",
+        "applications": "Non-stick cookware, seals and chemical equipment",
+        "biodegradable": "No"
+    },
+
+    "Nylon-6": {
+        "type": "Thermoplastic",
+        "monomer": "Caprolactam",
+        "properties": "Strong, tough and abrasion resistant",
+        "applications": "Textiles, ropes and engineering components",
+        "biodegradable": "No"
+    },
+
+    "Nylon-6,6": {
+        "type": "Thermoplastic",
+        "monomer": "Hexamethylene diamine and adipic acid",
+        "properties": "High strength, toughness and wear resistance",
+        "applications": "Tyre cords, gears and fabrics",
+        "biodegradable": "No"
+    },
+
+    "Polyester": {
+        "type": "Thermoplastic",
+        "monomer": "Ethylene glycol and terephthalic acid",
+        "properties": "Strong, wrinkle resistant and durable",
+        "applications": "Clothing, bottles and fibres",
+        "biodegradable": "No"
+    },
+
+    "Phenol-formaldehyde resin": {
+        "type": "Thermosetting",
+        "monomer": "Phenol and Formaldehyde",
+        "properties": "Hard, heat resistant and electrically insulating",
+        "applications": "Electrical switches, handles and laminates",
+        "biodegradable": "No"
+    },
+
+    "Urea-formaldehyde resin": {
+        "type": "Thermosetting",
+        "monomer": "Urea and Formaldehyde",
+        "properties": "Hard, rigid and good electrical insulator",
+        "applications": "Plywood adhesives and electrical fittings",
+        "biodegradable": "No"
+    },
+
+    "Buna-N": {
+        "type": "Elastomer",
+        "monomer": "1,3-Butadiene and Acrylonitrile",
+        "properties": "Oil resistant, flexible and durable",
+        "applications": "Oil seals, hoses and gaskets",
+        "biodegradable": "No"
+    },
+
+    "Buna-S": {
+        "type": "Elastomer",
+        "monomer": "1,3-Butadiene and Styrene",
+        "properties": "Abrasion resistant and elastic",
+        "applications": "Tyres, footwear and conveyor belts",
+        "biodegradable": "No"
+    }
+}
+
+# Additional biodegradable polymers
+biodegradable = {
+    "PLA": "Polylactic Acid",
+    "PHB": "Polyhydroxybutyrate",
+    "PCL": "Polycaprolactone"
+}
+
+while True:
+    print("\nPOLYMER MENU")
+    print("1. Identify a polymer")
+    print("2. Display all polymers")
+    print("3. Display biodegradable polymers")
+    print("4. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        name = input("Enter polymer name: ").strip().lower()
+
+        found = False
+
+        for polymer, details in polymers.items():
+            if name == polymer.lower():
+                print("\nPolymer:", polymer)
+                print("Classification:", details["type"])
+                print("Monomer:", details["monomer"])
+                print("Properties:", details["properties"])
+                print("Applications:", details["applications"])
+                print("Biodegradable:", details["biodegradable"])
+                found = True
+                break
+
+        if not found:
+            if name.upper() in ["PLA", "PHB", "PCL"]:
+                print("Biodegradable Polymer:", name.upper())
+                print("Name:", biodegradable[name.upper()])
+            else:
+                print("Polymer not found.")
+
+    elif choice == "2":
+        print("\nLIST OF POLYMERS")
+        for polymer in polymers:
+            print("-", polymer)
+
+    elif choice == "3":
+        print("\nBIODEGRADABLE POLYMERS")
+        for code, name in biodegradable.items():
+            print(code, ":", name)
+
+    elif choice == "4":
+        print("Program ended.")
+        break
+
+    else:
+        print("Invalid choice. Try again.")
