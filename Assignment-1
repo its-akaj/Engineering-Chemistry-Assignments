@@ -1,0 +1,39 @@
+
+print("WATER QUALITY ANALYSIS PROGRAM")
+print("--------------------------------")
+
+# Input values
+sample_volume = float(input("Enter volume of water sample (mL): "))
+edta_volume = float(input("Enter volume of EDTA consumed (mL): "))
+edta_molarity = float(input("Enter molarity of EDTA: "))
+
+# Calculate total hardness
+hardness = (edta_volume * edta_molarity * 100000) / sample_volume
+
+print("\nTotal Hardness =", hardness, "mg/L as CaCO3")
+
+# Display hardness category
+if hardness < 60:
+    print("Category: Soft Water")
+elif hardness < 120:
+    print("Category: Moderately Hard Water")
+elif hardness < 180:
+    print("Category: Hard Water")
+else:
+    print("Category: Very Hard Water")
+
+# Additional task
+print("\nHARDNESS CONTRIBUTION")
+temporary = float(input("Enter temporary hardness: "))
+permanent = float(input("Enter permanent hardness: "))
+
+total = temporary + permanent
+
+if total > 0:
+    temp_percentage = (temporary / total) * 100
+    perm_percentage = (permanent / total) * 100
+
+    print("Temporary Hardness Contribution:", temp_percentage, "%")
+    print("Permanent Hardness Contribution:", perm_percentage, "%")
+else:
+    print("Total hardness must be greater than zero.")
